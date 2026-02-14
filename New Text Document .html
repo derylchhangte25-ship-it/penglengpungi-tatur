@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>For My Beautiful Thangrin ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    text-align:center;
+    color:white;
+    background:linear-gradient(120deg,#ff758c,#ff7eb3,#b24592);
+    background-size:400% 400%;
+    animation:bgMove 15s infinite alternate;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    100%{background-position:100% 50%;}
+}
+
+.container{
+    padding:30px 15px;
+    max-width:900px;
+    margin:auto;
+    transition:opacity 2s ease;
+}
+
+.fadeOut{opacity:0;}
+
+button{
+    padding:14px 28px;
+    border:none;
+    border-radius:40px;
+    font-size:1.1em;
+    cursor:pointer;
+    margin:10px auto;
+    width:80%;
+    max-width:250px;
+    display:block;
+}
+
+#startBtn{background:white;color:#ff2e63;}
+.yesBtn{background:white;color:#ff2e63;}
+#noBtn{background:#222;color:white;position:absolute;}
+
+.heart{
+    font-size:4em;
+    animation:beat 1s infinite;
+}
+
+@keyframes beat{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+}
+
+#typeLetter{
+    font-size:1.1em;
+    margin-top:20px;
+    white-space:pre-line;
+    opacity:0;
+    transition:opacity 2s ease;
+    padding:0 10px;
+}
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+    gap:10px;
+    margin-top:20px;
+}
+
+.gallery img{
+    width:100%;
+    border-radius:15px;
+    opacity:0;
+    transition:opacity 1s ease;
+}
+
+.loveBurst{
+    position:fixed;
+    font-size:22px;
+    animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+    0%{transform:translate(0,0);opacity:1;}
+    100%{transform:translate(var(--x),var(--y));opacity:0;}
+}
+
+#finalPhrase{
+    font-size:2.5em;
+    font-weight:bold;
+    opacity:0;
+    transition:opacity 2s ease;
+    margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="You Are My Religion.mp3"></audio>
+
+<div class="container" id="startScreen">
+    <button id="startBtn">Press Me 💌</button>
+</div>
+
+<div class="container" id="mainScreen" style="display:none;">
+
+<div id="introSection">
+    <div class="heart">❤️</div>
+    <h1>Happy Valentine's Day</h1>
+    <h2>Will you be my Valentine? 💘</h2>
+
+    <div style="position:relative;height:120px;">
+        <button class="yesBtn">YES 💖</button>
+        <button id="noBtn">NO 😏</button>
+    </div>
+</div>
+
+<div id="letterSection" style="display:none;">
+    <div id="typeLetter"></div>
+</div>
+
+<div id="memoriesSection" style="display:none;">
+    <h1>Our Memories 📸❤️</h1>
+    <div class="gallery" id="gallery">
+        <img src="photo2.jpeg.jpeg">
+        <img src="photo3.jpeg.jpeg">
+        <img src="photo4.jpeg.jpeg">
+        <img src="photo5.jpeg.jpeg">
+        <img src="photo6.jpeg.jpeg">
+        <img src="photo7.jpeg.jpeg">
+        <img src="photo8.jpeg.jpeg">
+        <img src="photo9.jpeg.jpeg">
+        <img src="photo10.jpeg">
+        <img src="photo11.jpeg">
+    </div>
+</div>
+
+<div id="endingSection" style="display:none;">
+    <div id="finalPhrase">Te Amo Mi Amor ❤️</div>
+</div>
+
+</div>
+
+<script>
+const startBtn=document.getElementById("startBtn");
+const yesBtn=document.querySelector(".yesBtn");
+const noBtn=document.getElementById("noBtn");
+const music=document.getElementById("music");
+
+startBtn.addEventListener("click",function(){
+    document.getElementById("startScreen").style.display="none";
+    document.getElementById("mainScreen").style.display="block";
+    music.volume=0.6;
+    music.play().catch(()=>{});
+});
+
+yesBtn.addEventListener("click",sayYes);
+
+function moveNoButton(){
+    noBtn.style.position="fixed";
+    noBtn.style.left=Math.random()*(window.innerWidth-120)+"px";
+    noBtn.style.top=Math.random()*(window.innerHeight-70)+"px";
+}
+
+noBtn.addEventListener("touchstart",function(e){
+    e.preventDefault();
+    moveNoButton();
+});
+noBtn.addEventListener("mouseover",moveNoButton);
+
+function sayYes(){
+    document.getElementById("introSection").classList.add("fadeOut");
+    setTimeout(()=>{
+        document.getElementById("introSection").style.display="none";
+        document.getElementById("letterSection").style.display="block";
+        typeLetter();
+    },2000);
+}
+
+function typeLetter(){
+const text=`My beautiful Thangrin,
+
+Happy Valentine’s Day, my love.
+
+Today we celebrate us — 549 days of memories, laughter, growth, and a love that keeps getting stronger. It still feels amazing to think about how we met in August and how, by September 1st, we chose each other. That was the beginning of something that has become one of the most important parts of my life.
+
+Over these 549 days, you’ve been my happiness on the hard days, my peace when things feel overwhelming, and my biggest smile for no reason at all. Loving you has been the easiest and best decision I’ve ever made. Every moment with you — the simple talks, the inside jokes, the way you look at me — means more than I can fully put into words.
+
+You make my world brighter just by being in it. I’m so grateful for your love, your patience, your heart, and the way you care so deeply. I don’t just love you for who you are, I love you for how you make me want to be better every single day.
+
+549 days down, and I can’t wait for thousands more. Thank you for choosing me. Thank you for being mine. I will always cherish what we have and continue building ❤️`;
+
+let i=0;
+const letter=document.getElementById("typeLetter");
+letter.style.opacity=1;
+
+function typing(){
+    if(i<text.length){
+        letter.innerHTML+=text.charAt(i);
+        i++;
+        setTimeout(typing,25);
+    }else{
+        setTimeout(fadeLetter,4000);
+    }
+}
+typing();
+}
+
+function fadeLetter(){
+    document.getElementById("letterSection").classList.add("fadeOut");
+    setTimeout(()=>{
+        document.getElementById("letterSection").style.display="none";
+        showMemories();
+    },2000);
+}
+
+function showMemories(){
+    document.getElementById("memoriesSection").style.display="block";
+    const images=document.querySelectorAll("#gallery img");
+    let delay=0;
+    images.forEach(img=>{
+        setTimeout(()=>{img.style.opacity=1;},delay);
+        delay+=400;
+    });
+
+    setTimeout(fadeMemories,5000);
+}
+
+function fadeMemories(){
+    document.getElementById("memoriesSection").classList.add("fadeOut");
+    setTimeout(()=>{
+        document.getElementById("memoriesSection").style.display="none";
+        showEnding();
+    },2000);
+}
+
+function showEnding(){
+    document.getElementById("endingSection").style.display="block";
+    loveExplosion();
+    setTimeout(()=>{
+        document.getElementById("finalPhrase").style.opacity=1;
+    },1000);
+}
+
+function loveExplosion(){
+    for(let i=0;i<50;i++){
+        let heart=document.createElement("div");
+        heart.className="loveBurst";
+        heart.innerHTML="❤️";
+        heart.style.left=window.innerWidth/2+"px";
+        heart.style.top=window.innerHeight/2+"px";
+        heart.style.setProperty("--x",(Math.random()*400-200)+"px");
+        heart.style.setProperty("--y",(Math.random()*400-200)+"px");
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),1000);
+    }
+}
+</script>
+
+</body>
+</html>
